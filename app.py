@@ -293,7 +293,11 @@ def api_registrar_ingrediente():
             f.seek(-1, os.SEEK_END)
             if f.read(1) != b"\n":
                 necesita_salto = True
-
+    with open(ARCHIVOS["ingredientes"], "a", encoding="utf-8") as archivo:
+        for linea in archivo:
+            datos = linea.strip().split(",")
+            if datos[0] == nombre:
+                return jsonify({"ok": False, "error": "Ingrediente ya existente."}), 400
     with open(ARCHIVOS["ingredientes"], "a", encoding="utf-8") as archivo:
         if necesita_salto:
             archivo.write("\n")
